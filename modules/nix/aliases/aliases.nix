@@ -14,8 +14,8 @@ let
     ''
   );
 
-  sendnix = lib.getExe (
-    pkgs.writeShellScriptBin "sendnix" ''
+  nixpush = lib.getExe (
+    pkgs.writeShellScriptBin "nixpush" ''
       sudo -v && ${unstable.nh}/bin/nh os switch -H "$1" --log-format bar-with-logs --target-host "$1".local ./
     ''
   );
@@ -34,7 +34,7 @@ in
       updateinput = "sudo -v && ${flatpak}/bin/flatpak update && ${nh}/bin/nh os switch -H $NIX_HOST --keep-going --log-format bar-with-logs ./ --update-input";
       cleannix = "sudo -v && ${flatpak}/bin/flatpak uninstall --unused && ${nh}/bin/nh clean all -v --optimise";
       agenixedit = "sudo EDITOR=$EDITOR agenix --identity /etc/ssh/ssh_host_ed25519_key -e";
-      sendnix = sendnix;
+      nixpush = nixpush;
 
       ## Alterntives
       mi = "${micro}/bin/micro";

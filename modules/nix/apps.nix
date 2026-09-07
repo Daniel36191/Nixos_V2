@@ -34,6 +34,7 @@ in
       qutebrowser # For Webapps
       remmina
       netscanner
+      dig
 
       ## Discord clients
       # vesktop
