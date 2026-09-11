@@ -19,12 +19,18 @@ let
       sudo -v && ${unstable.nh}/bin/nh os switch -H "$1" --log-format bar-with-logs --target-host "$1".local ./
     ''
   );
+
+  logjson = lib.getExe (
+    pkgs.writeShellScriptBin "logjson" ''
+      journalctl -u "$1" -f -o json | jq '.MESSAGE | fromjson'
+    ''
+  );
 in
 {
   config = lib.mkIf mod.enable {
     environment.shellAliases = with unstable; {
       ## Testing
-      vnc = "hyprctl output create headless VNC-1 && wayvnc -o VNC-1 192.168.8.194";
+      vnc = "WAYLAND_DISPLAY=wayland-1 wayvnc -vpo DP-1 0.0.0.0 5900";
       windows = "bash --norc ( trap 'hyprctl reload;' INT
           hyprctl keyword monitor \"DP-1, disable\" && lan-mouse -f cli )";
 
@@ -64,6 +70,8 @@ in
       hyprpicker = "${hyprpicker}/bin/hyprpicker -a";
       gping = "${gping}/bin/gping -b 200";
       crosshair = "${wl-crosshair}/bin/wl-crosshair ${./crosshair.png}";
+      logjson = logjson;
+      ports = "sudo ss --listening --no-queues --numeric --processes --tcp --udp";
 
       ## Compatibility
       mesalaunch = "__EGL_VENDOR_LIBRARY_FILENAMES=/run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json";
