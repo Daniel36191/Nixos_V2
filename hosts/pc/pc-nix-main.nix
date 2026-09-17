@@ -9,11 +9,12 @@
   # networking = {
   #   networkmanager = {
   #     insertNameservers = [
-  #       # "192.168.0.141"
+  #       "192.168.1.121"
   #       "1.1.1.1"
   #     ];
   #   };
-  #   resolvconf.enable = false; ## Needed for insertNameservers to work?
+  #   ## Needed for insertNameservers to work???
+  #   resolvconf.enable = false;
   # };
 
   ##################
