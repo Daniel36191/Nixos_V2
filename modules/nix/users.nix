@@ -61,7 +61,6 @@ in
           "dialout"
           "pipewire"
           "realtime"
-          "realtime"
           "seat"
           "tty"
           "render"
