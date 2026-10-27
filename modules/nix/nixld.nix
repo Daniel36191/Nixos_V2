@@ -68,6 +68,8 @@ in
         vulkan-loader
         alsa-lib
         libpulseaudio
+        libpng
+        libxkbfile
       ];
     };
   };

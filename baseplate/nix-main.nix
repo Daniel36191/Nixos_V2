@@ -54,6 +54,7 @@ in
     nixPath = [ "nixpkgs=${inputs.nixpkgs-unstable}" ];
     settings = {
       auto-optimise-store = true;
+      download-buffer-size = 1000000 * 300; # 300MB
       experimental-features = [
         "nix-command"
         "flakes"

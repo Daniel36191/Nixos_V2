@@ -49,6 +49,8 @@ in
 
       ## Games
       techmino
+      mindustry-wayland
+      mindustry-server
 
       ## Tracking
       # aitrack

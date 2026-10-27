@@ -16,6 +16,7 @@
   environment.systemPackages = with pkgs; [
     networkmanagerapplet
   ];
+  systemd.services.NetworkManager-wait-online.enable = false;
 
   ## Device dection
   services.libinput = {

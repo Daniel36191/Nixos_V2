@@ -62,8 +62,7 @@ in
       img2text = "${tesseract}/bin/tesseract stdin stdout";
       log = "${systemd}/bin/journalctl -xef -u";
       logs = "${systemd}/bin/journalctl -xe -u";
-      scrcpy = "${scrcpy}/bin/scrcpy --video-codec=h264
-        --video-encoder=OMX.google.h264.encoder --render-driver=opengl";
+      scrcpy = "${scrcpy}/bin/scrcpy --render-driver=opengl --audio-codec=aac --audio-encoder=c2.android.aac.encoder";
       stopwatch = "${clock-rs}/bin/clock-rs stopwatch";
       timer = timer;
       olaplay = "${mpv}/bin/mpv --audio-channels=stereo --ad-lavc-downmix=yes";

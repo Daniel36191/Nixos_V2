@@ -22,7 +22,7 @@ in
             lib.toUpper (builtins.substring 0 1 host)
             + builtins.substring 1 (builtins.stringLength host - 1) host;
           log.level = "DEBUG";
-          api.endpoint = "http://192.168.0.189:8546";
+          api.endpoint = "http://192.168.1.111:8546";
         };
       };
     };

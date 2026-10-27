@@ -36,7 +36,7 @@
     swappy.enable = true;
     qutebrowser.enable = true;
     swaync.enable = false;
-    nautilus.enable = true;
+    nautilus.enable = false;
     syncthing.enable = true;
     spotify.enable = true;
     waydroid.enable = false;
@@ -55,6 +55,7 @@
     fish.enable = true;
     starship.enable = true;
     aliases.enable = true;
+    appimage.enable = true;
 
     #############
     ## Desktop ##

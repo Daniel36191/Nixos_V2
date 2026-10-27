@@ -25,11 +25,14 @@
     motherboard = "amd";
   };
 
-  hardware.block.scheduler = {
-    "sdb" = "none";
+  hardware.block = {
+    defaultScheduler = "mq-deadline";
+    defaultSchedulerRotational = "bfq";
   };
 
   fileSystems = {
+    "/home".options = [ "noatime" ];
+
     "/media/fat" = {
       device = "/dev/disk/by-uuid/01DA383CA1F608A0";
       fsType = "ntfs";

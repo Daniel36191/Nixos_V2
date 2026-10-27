@@ -19,7 +19,6 @@ in
       wayvnc
       fastfetch
       wget
-      appimage-run
       tldr # # breaf man pages
       iotop-c
       sshfs
