@@ -6,6 +6,7 @@
     #############
     nixpkgs.url = "github:nixos/nixpkgs/26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/39f795bd0c4f118ecdfa92f9e9f838f6481539c2";
+    nixpkgs-rolling.url = "github:nixos/nixpkgs";
     nixpkgs-personal.url = "git+https://git.lillypond.name/dmoeller/nixpkgs-personal";
 
     ## Home-Server
@@ -87,6 +88,7 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
+      nixpkgs-rolling,
       nixpkgs-personal,
       nixpkgs-spotifyPin,
       home-manager,
@@ -161,6 +163,13 @@
           };
         };
         unstable = import nixpkgs-unstable {
+          inherit system;
+          config = {
+            allowUnfree = true;
+            permittedInsecurePackages = permittedInsecurePackages;
+          };
+        };
+        rolling = import nixpkgs-rolling {
           inherit system;
           config = {
             allowUnfree = true;

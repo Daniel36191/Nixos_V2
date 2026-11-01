@@ -3116,6 +3116,21 @@
         "url": "https://git.lillypond.name/dmoeller/nixpkgs-personal"
       }
     },
+    "nixpkgs-rolling": {
+      "locked": {
+        "lastModified": 1793490651,
+        "narHash": "sha256-SDAtITTu8vvPQaRFZXnGbcz7sm8YkkZA3UDCN+6Bf00=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "459a5101a8597250b0bb68480548469e5c586002",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-spotifyPin": {
       "locked": {
         "lastModified": 1778443072,
@@ -4444,6 +4459,7 @@
         "nixos-hardware": "nixos-hardware_2",
         "nixpkgs": "nixpkgs_37",
         "nixpkgs-personal": "nixpkgs-personal_3",
+        "nixpkgs-rolling": "nixpkgs-rolling",
         "nixpkgs-spotifyPin": "nixpkgs-spotifyPin_2",
         "nixpkgs-unstable": "nixpkgs-unstable_5",
         "noctalia": "noctalia_2",
