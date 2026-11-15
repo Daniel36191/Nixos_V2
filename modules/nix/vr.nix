@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  rolling,
   unstable,
   ...
 }:
@@ -9,8 +10,8 @@ let
 in
 {
   config = lib.mkIf mod.enable {
-    environment.systemPackages = with unstable; [
-      monado-vulkan-layers
+    environment.systemPackages = with rolling; [
+      # monado-vulkan-layers
       # monado
 
       wayvr
@@ -21,7 +22,6 @@ in
 
       ## Hotas remapping
       input-remapper
-
     ];
 
     ############
@@ -30,7 +30,7 @@ in
 
     services.monado = {
       enable = true;
-      package = unstable.monado;
+      package = rolling.monado;
       defaultRuntime = false; # Register as default OpenXR runtime
     };
     systemd.user.services.monado.environment = {
@@ -44,8 +44,8 @@ in
 
     services.wivrn = {
       enable = true;
-      package = unstable.wivrn.override { cudaSupport = true; };
-      autoStart = true;
+      package = rolling.wivrn.override { cudaSupport = true; };
+      autoStart = false; # edited
       highPriority = true;
       openFirewall = true;
       steam.package = config.programs.steam.package;

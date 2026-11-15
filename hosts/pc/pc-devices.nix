@@ -19,6 +19,13 @@
     };
   };
 
+  ## Steam Frame
+  ## Enable 6gh band
+  boot.extraModprobeConfig = ''
+    options cfg80211 ieee80211_regdom=NA
+  '';
+  environment.systemPackages = with pkgs; [ iw ];
+
   services.hardware.openrgb = {
     enable = true;
     package = pkgs.openrgb-with-all-plugins;

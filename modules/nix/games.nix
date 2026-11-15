@@ -4,6 +4,7 @@
   pkgs,
   inputs,
   unstable,
+  rolling,
   pkgs-personal,
   var,
   ...
@@ -42,7 +43,7 @@ in
       ## Modding
       r2modman
       gale
-      bs-manager
+      rolling.bs-manager
       satisfactorymodmanager
       ckan
       beammp-launcher

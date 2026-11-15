@@ -19,6 +19,7 @@ in
         # "--accept-routes"
         # "--exit-node 100.100.57.77"
         # "--auth-key file:${config.age.secrets."tailscale-${nix-host}".path}"
+        "--accept-dns=false"
         "--reset"
       ];
       extraSetFlags = [
