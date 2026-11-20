@@ -70,6 +70,7 @@ in
         libpulseaudio
         libpng
         libxkbfile
+        libxcb-cursor
       ];
     };
   };
