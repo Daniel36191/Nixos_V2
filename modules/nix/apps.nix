@@ -113,7 +113,7 @@ in
 
     programs.thunar = {
       enable = true;
-      plugins = with unstable.xfce; [
+      plugins = with unstable; [
         thunar-archive-plugin
         thunar-volman # # Mounting Drives
         thunar-media-tags-plugin # # More Media Features

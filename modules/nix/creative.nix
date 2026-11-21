@@ -2,6 +2,7 @@
   config,
   lib,
   unstable,
+  pkgs,
   ...
 }:
 let
@@ -30,12 +31,13 @@ in
 
       # Older editor versions do not support OpenSSL 3.
       # Fix for infinite project importing: https://discussions.unity.com/t/linux-editor-stuck-on-loading-because-of-bee-backend-w-workaround/854480
-      (unityhub.override {
-        extraLibs =
-          pkgs: with unstable; [
-            openssl_1_1
-          ];
-      })
+      # (unityhub.override {
+      #   extraLibs =
+      #     pkgs: with pkgs; [
+      #       openssl_1_1
+      #     ];
+      # })
+      unityhub
       ## VCC
       alcom
     ];
