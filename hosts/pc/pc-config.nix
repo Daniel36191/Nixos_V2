@@ -21,6 +21,7 @@
     office.enable = true;
     games.enable = true;
     vr.enable = true;
+    frameShell.enable = true;
     containers.enable = false;
     vm.enable = true;
     ml.enable = true;
@@ -88,7 +89,7 @@
     zerotier.enable = true;
     borg.enable = false;
     samba.enable = false;
-    diskHealth.enable = true;
+    diskHealth.enable = false;
 
     ###############
     ## Functions ##

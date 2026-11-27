@@ -43,7 +43,7 @@ in
     ###########
 
     services.wivrn = {
-      enable = true;
+      enable = false;
       package = rolling.wivrn.override { cudaSupport = true; };
       autoStart = false; # edited
       highPriority = true;

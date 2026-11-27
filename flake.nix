@@ -51,6 +51,7 @@
       url = "github:noctalia-dev/noctalia-qs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    frame-shell.url = "github:konsti219/frame-shell";
 
     ###########
     ## Tools ##
@@ -100,6 +101,7 @@
       dms,
       dms-plugin-registry,
       noctalia,
+      frame-shell,
       nix-index-database,
       agenix,
       nixos-hardware,
@@ -129,6 +131,7 @@
         ./baseplate/nix-main.nix
         ./baseplate/overlays.nix
         ./secrets/secrets-nix.nix
+        ./baseplate/temp-update-fixes.nix
         inputs.stylix.nixosModules.stylix
         nix-flatpak.nixosModules.nix-flatpak
         home-manager.nixosModules.home-manager
@@ -136,6 +139,7 @@
         hyprdynamicmonitors.nixosModules.default
         nix-index-database.nixosModules.default
         dms-plugin-registry.nixosModules.default
+        frame-shell.nixosModules.host
 
       ];
 
@@ -151,12 +155,16 @@
         "electron-39.8.10"
       ];
 
+      importOverlays = dir: map import (lib.filesystem.listFilesRecursive dir);
+      nixpkgsOverlays = importOverlays ./modules/overlays;
+
       ########## -- ##########
 
       commonArgs = {
         inherit inputs var fun;
         pkgs-spotifyPin = import nixpkgs-spotifyPin {
           inherit system;
+          overlays = nixpkgsOverlays;
           config = {
             allowUnfree = true;
             permittedInsecurePackages = permittedInsecurePackages;
@@ -164,6 +172,7 @@
         };
         unstable = import nixpkgs-unstable {
           inherit system;
+          overlays = nixpkgsOverlays;
           config = {
             allowUnfree = true;
             permittedInsecurePackages = permittedInsecurePackages;
@@ -171,6 +180,7 @@
         };
         rolling = import nixpkgs-rolling {
           inherit system;
+          overlays = nixpkgsOverlays;
           config = {
             allowUnfree = true;
             permittedInsecurePackages = permittedInsecurePackages;

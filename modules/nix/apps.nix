@@ -43,6 +43,9 @@ in
       #   withVencord = true;
       # })
       equibop
+      equicord
+      ## Point equibop to custom equicord at /run/current-system/sw/bin/equicord-custom/
+      ## Setting can be found in /EquiBop/DevoplerSettings/Equicord Location
 
       pkgs-personal.teamspeak
       # teamspeak6-client
@@ -84,6 +87,9 @@ in
       # }))
 
     ];
+
+    ## For custom equicord overlay to copy to share
+    environment.pathsToLink = [ "/share/equicord-custom" ];
 
     ## Run anything: https://github.com/nix-community/comma
     programs.nix-index-database.comma.enable = true;

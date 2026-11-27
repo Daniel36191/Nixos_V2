@@ -21,7 +21,7 @@ in
       # prusa-slicer
       # orca-slicer ## Crashes on opening webgui
       # pkgs-personal.orca-beta
-      unstable.freecad
+      freecad
       # kicad ## Broken link for symbols
       # handbrake ## video parser ## fails to build
       soundconverter

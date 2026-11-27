@@ -15,6 +15,9 @@ in
       vscode-json-languageserver
       prettier
       package-version-server
+      vtsls # TS
+      tailwindcss-language-server
+      eslint
     ];
   };
 }

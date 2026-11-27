@@ -25,6 +25,8 @@ let
       journalctl -u "$1" -f -o json | jq '.MESSAGE | fromjson'
     ''
   );
+
+  nh-version = pkgs.nh;
 in
 {
   config = lib.mkIf mod.enable {
@@ -35,10 +37,10 @@ in
           hyprctl keyword monitor \"DP-1, disable\" && lan-mouse -f cli )";
 
       ## Nix
-      sudonix = "sudo -v && ${nh}/bin/nh os switch -H $NIX_HOST --keep-going --log-format bar-with-logs ./";
-      updatenix = "sudo -v && ${nh}/bin/nh os switch -H $NIX_HOST --keep-going --log-format bar-with-logs ./ --update";
-      updateinput = "sudo -v && ${flatpak}/bin/flatpak update && ${nh}/bin/nh os switch -H $NIX_HOST --keep-going --log-format bar-with-logs ./ --update-input";
-      cleannix = "sudo -v && ${flatpak}/bin/flatpak uninstall --unused && ${nh}/bin/nh clean all -v --optimise";
+      sudonix = "sudo -v && ${nh-version}/bin/nh os switch -H $NIX_HOST --keep-going --log-format bar-with-logs ./";
+      updatenix = "sudo -v && ${nh-version}/bin/nh os switch -H $NIX_HOST --keep-going --log-format bar-with-logs ./ --update";
+      updateinput = "sudo -v && ${flatpak}/bin/flatpak update && ${nh-version}/bin/nh os switch -H $NIX_HOST --keep-going --log-format bar-with-logs ./ --update-input";
+      cleannix = "sudo -v && ${flatpak}/bin/flatpak uninstall --unused && ${nh-version}/bin/nh clean all -v --optimise";
       agenixedit = "sudo EDITOR=$EDITOR agenix --identity /etc/ssh/ssh_host_ed25519_key -e";
       nixpush = nixpush;
 
