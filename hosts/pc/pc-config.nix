@@ -20,9 +20,12 @@
     creative.enable = true;
     office.enable = true;
     games.enable = true;
-    vr.enable = true;
-    frameShell.enable = true;
-    containers.enable = false;
+    vr.enable = false;
+    frameShell = {
+      enable = true; # just udev rules for flatpak version
+      frameShellPc.enable = false; # Doesn't work
+    };
+    containers.enable = true;
     vm.enable = true;
     ml.enable = true;
     nixld.enable = true;

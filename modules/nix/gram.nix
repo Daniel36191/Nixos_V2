@@ -18,6 +18,10 @@ in
       vtsls # TS
       tailwindcss-language-server
       eslint
+      rust-analyzer
+      clang-tools
+      bash-language-server
+      lemminx
     ];
   };
 }

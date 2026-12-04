@@ -81,10 +81,16 @@ in
       dedicatedServer.openFirewall = true;
       localNetworkGameTransfers.openFirewall = false;
       package = pkgs.steam.override {
+        # extraProfile = ''
+        #   export PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES=1
+        #   export PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn/comp_ipc
+        # '';
         extraEnv = {
           MANGOHUD = true; # Defaults mangohud on for every game
           OBS_VKCAPTURE = true;
           RADV_TEX_ANISO = 16;
+          # PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = "1";
+          # PRESSURE_VESSEL_FILESYSTEMS_RW = "$XDG_RUNTIME_DIR/wivrn/comp_ipc";
         };
         extraLibraries =
           p: with p; [

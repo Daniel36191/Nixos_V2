@@ -2255,11 +2255,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795743236,
-        "narHash": "sha256-X9zfEDeIPwCR86PS7m+iiYfltGbQkz4iaNatYIwa1Mw=",
+        "lastModified": 1795880565,
+        "narHash": "sha256-hI3rGUwMY8h7oR4Ff1LJK0ZNyxX5NWgfJClsczh6TsQ=",
         "owner": "konsti219",
         "repo": "frame-shell",
-        "rev": "a0be866c28376dc5ddcabb95f901b49b5e325343",
+        "rev": "c57ec42b4af3a8f820bf31d09f19e9c390ea014a",
         "type": "github"
       },
       "original": {

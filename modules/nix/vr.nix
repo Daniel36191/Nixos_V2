@@ -19,9 +19,6 @@ in
       opencomposite # Translation Layer
       xrizer
       # slimevr ## slime vr :)
-
-      ## Hotas remapping
-      input-remapper
     ];
 
     ############

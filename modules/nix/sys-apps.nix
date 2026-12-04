@@ -49,6 +49,9 @@ in
       unrar
       # file-roller ## Only for thunar
 
+      ## Hotas remapping script
+      input-remapper
+
     ];
   };
 }
