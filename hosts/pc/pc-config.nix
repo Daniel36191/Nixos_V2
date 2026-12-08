@@ -22,7 +22,7 @@
     games.enable = true;
     vr.enable = false;
     frameShell = {
-      enable = true; # just udev rules for flatpak version
+      enable = true; # Just udev rules for flatpak version
       frameShellPc.enable = false; # Doesn't work
     };
     containers.enable = true;
@@ -104,7 +104,7 @@
     ## Core ##
     ##########
     boot.enable = true;
-    kernal.enable = true;
+    kernel.enable = true;
     devices.enable = true;
     system-services.enable = true;
     sound.enable = true;
