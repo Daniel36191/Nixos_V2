@@ -1,7 +1,7 @@
 {
   pkgs,
   config,
-  vars,
+  var,
   ...
 }:
 {
@@ -35,8 +35,8 @@
 
   hardware = {
     openrazer = {
-    	enable = true;
-    	users = [ vars.username ]
+      enable = true;
+      users = [ var.username ];
     };
     block = {
       defaultScheduler = "mq-deadline";

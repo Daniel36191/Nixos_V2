@@ -12,8 +12,9 @@ in
     pkgs-personal.lulzbot-cura
     # lan-mouse ## Software KVM
     # songrec
-    unstable.razer-cli
-    unstable.razergenie
+    # razer-cli
+    # razergenie
+    polychromatic
   ];
 
   ## For Stream Controller
