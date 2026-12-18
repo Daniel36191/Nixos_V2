@@ -2,7 +2,7 @@ final: prev: {
   equicord = prev.equicord.overrideAttrs (oldAttrs: rec {
     customPlugins = fetchGit {
       url = "https://git.lillypond.name/dmoeller/Equibop-Plugins";
-      rev = "cc8268d4b123e87d1a6079bdf54ac2e79cd5c03f";
+      rev = "19aa5472b0f7c97c2805d00dcbe44d1f56bf1f4f";
     };
 
     _oldSrc = oldAttrs.src;

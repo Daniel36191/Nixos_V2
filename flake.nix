@@ -4,7 +4,7 @@
     #############
     ## Nixpkgs ##
     #############
-    nixpkgs.url = "github:nixos/nixpkgs/26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs";
     nixpkgs-rolling.url = "github:nixos/nixpkgs";
     nixpkgs-personal.url = "git+https://git.lillypond.name/dmoeller/nixpkgs-personal";
@@ -140,7 +140,6 @@
         nix-index-database.nixosModules.default
         dms-plugin-registry.nixosModules.default
         frame-shell.nixosModules.host
-
       ];
 
       commonHmModules = [

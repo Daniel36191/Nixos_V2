@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  var,
   ...
 }:
 {
@@ -32,9 +33,15 @@
     motherboard = "amd";
   };
 
-  hardware.block = {
-    defaultScheduler = "mq-deadline";
-    defaultSchedulerRotational = "bfq";
+  hardware = {
+    openrazer = {
+      enable = true;
+      users = [ var.username ];
+    };
+    block = {
+      defaultScheduler = "mq-deadline";
+      defaultSchedulerRotational = "bfq";
+    };
   };
 
   fileSystems = {

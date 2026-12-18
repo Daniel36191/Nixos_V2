@@ -100,7 +100,7 @@
     ## Core ##
     ##########
     boot.enable = true;
-    kernal.enable = true;
+    kernel.enable = true;
     devices.enable = true;
     system-services.enable = true;
     sound.enable = true;

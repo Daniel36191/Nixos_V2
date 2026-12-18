@@ -3,6 +3,7 @@
   lib,
   rolling,
   unstable,
+  pkgs,
   ...
 }:
 let
@@ -10,13 +11,13 @@ let
 in
 {
   config = lib.mkIf mod.enable {
-    environment.systemPackages = with rolling; [
+    environment.systemPackages = with pkgs; [
       # monado-vulkan-layers
       # monado
 
       wayvr
 
-      opencomposite # Translation Layer
+      # opencomposite # Translation Layer
       xrizer
       # slimevr ## slime vr :)
     ];
@@ -26,7 +27,7 @@ in
     ############
 
     services.monado = {
-      enable = true;
+      enable = false;
       package = rolling.monado;
       defaultRuntime = false; # Register as default OpenXR runtime
     };
@@ -107,20 +108,20 @@ in
     };
 
     ## To deal with flatpak steam
-    services.flatpak.overrides = {
-      "com.valvesoftware.Steam".Context = {
-        filesystems = [
-          ## For Wivrn to work
-          "xdg-run/wivrn:ro"
-          "xdg-data/flatpak/app/io.github.wivrn.wivrn:ro"
-          "xdg-config/openxr:ro"
-          "xdg-config/openvr:ro"
-        ];
-      };
-    };
-    system.activationScripts.steamflatpak-openxr = ''
-      mkdir -p ~/.var/app/com.valvesoftware.Steam/.config/openxr
-      ln -sf ~/.config/openxr/1 ~/.var/app/com.valvesoftware.Steam/.config/openxr/1
-    '';
+    #   services.flatpak.overrides = {
+    #     "com.valvesoftware.Steam".Context = {
+    #       filesystems = [
+    #         ## For Wivrn to work
+    #         "xdg-run/wivrn:ro"
+    #         "xdg-data/flatpak/app/io.github.wivrn.wivrn:ro"
+    #         "xdg-config/openxr:ro"
+    #         "xdg-config/openvr:ro"
+    #       ];
+    #     };
+    #   };
+    #   system.activationScripts.steamflatpak-openxr = ''
+    #     mkdir -p ~/.var/app/com.valvesoftware.Steam/.config/openxr
+    #     ln -sf ~/.config/openxr/1 ~/.var/app/com.valvesoftware.Steam/.config/openxr/1
+    #   '';
   };
 }

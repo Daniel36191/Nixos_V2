@@ -51,6 +51,7 @@ in
 
       ## Hotas remapping script
       input-remapper
+      iw # Frame
 
     ];
   };
