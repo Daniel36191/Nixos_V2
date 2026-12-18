@@ -140,7 +140,6 @@
         nix-index-database.nixosModules.default
         dms-plugin-registry.nixosModules.default
         frame-shell.nixosModules.host
-
       ];
 
       commonHmModules = [

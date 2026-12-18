@@ -92,7 +92,7 @@
     zerotier.enable = true;
     borg.enable = false;
     samba.enable = false;
-    diskHealth.enable = false;
+    diskHealth.enable = true;
 
     ###############
     ## Functions ##

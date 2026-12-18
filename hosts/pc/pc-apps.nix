@@ -11,7 +11,7 @@ in
     streamcontroller
     pkgs-personal.lulzbot-cura
     # lan-mouse ## Software KVM
-    songrec
+    # songrec
     unstable.razer-cli
     unstable.razergenie
   ];
@@ -22,6 +22,7 @@ in
   services.flatpak = {
     packages = [
       # "com.core447.StreamController"
+      "me.amankhanna.opendeck"
     ];
   };
   services.nix-serve = {
