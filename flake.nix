@@ -42,15 +42,11 @@
       url = "github:AvengeMedia/dms-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.noctalia-qs.follows = "noctalia-qs";
-    };
-    noctalia-qs = {
-      url = "github:noctalia-dev/noctalia-qs";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # noctalia = {
+    #   url = "github:noctalia-dev/noctalia-shell";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+    dux-files.url = "github:duxlabs-dev/dux-files";
     frame-shell.url = "github:konsti219/frame-shell";
 
     ###########
@@ -100,7 +96,8 @@
       quickshell,
       dms,
       dms-plugin-registry,
-      noctalia,
+      # noctalia,
+      dux-files,
       frame-shell,
       nix-index-database,
       agenix,
@@ -139,6 +136,7 @@
         hyprdynamicmonitors.nixosModules.default
         nix-index-database.nixosModules.default
         dms-plugin-registry.nixosModules.default
+        inputs.dux-files.nixosModules.dux-files
         frame-shell.nixosModules.host
       ];
 
@@ -147,6 +145,7 @@
         ./baseplate/module-options.nix
         # inputs.stylix.homeModules.stylix
         nix-xl.homeModules.nix-xl
+
       ];
 
       permittedInsecurePackages = [

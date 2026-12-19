@@ -43,6 +43,7 @@
     # lite-xl.enable = true;
     gram.enable = true;
     input-remapper.enable = false;
+    dux-files.enable = true;
 
     #########
     ## Cli ##

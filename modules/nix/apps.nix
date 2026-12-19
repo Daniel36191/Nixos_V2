@@ -117,18 +117,18 @@ in
     ## Thunar ## File Man
     ############
 
-    programs.thunar = {
-      enable = true;
-      plugins = with unstable; [
-        thunar-archive-plugin
-        thunar-volman # # Mounting Drives
-        thunar-media-tags-plugin # # More Media Features
-        thunar-vcs-plugin # # Git Intergration
-      ];
-    };
-    services.tumbler.enable = true; # # Thunbnails
+    # programs.thunar = {
+    #   enable = true;
+    #   plugins = with unstable; [
+    #     thunar-archive-plugin
+    #     thunar-volman # # Mounting Drives
+    #     thunar-media-tags-plugin # # More Media Features
+    #     thunar-vcs-plugin # # Git Intergration
+    #   ];
+    # };
+    # services.tumbler.enable = true; # # Thunbnails
+    # services.gvfs.enable = true; # # Mount, trash
     programs.xfconf.enable = true; # # Save Settings
-    services.gvfs.enable = true; # # Mount, trash
 
     ################
     ## KdeConnect ## (Connect Phone)
